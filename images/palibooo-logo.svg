@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#000"/>
+  <!-- Outer swoosh rings -->
+  <path d="M200 40 A160 160 0 0 1 340 155" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+  <path d="M330 200 A130 130 0 0 1 200 330" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M170 355 A155 155 0 0 1 50 220" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M52 175 A155 155 0 0 1 165 52" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <!-- Middle swoosh rings -->
+  <path d="M200 80 A120 120 0 0 1 305 160" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M315 210 A115 115 0 0 1 200 315" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <!-- Bold P letterform -->
+  <rect x="130" y="110" width="30" height="180" fill="#fff"/>
+  <path d="M130 110 L200 110 Q250 110 250 160 L250 185 Q250 230 200 230 L160 230 L160 110 Z" fill="#000"/>
+  <rect x="130" y="110" width="28" height="180" fill="#fff"/>
+  <path d="M158 110 L205 110 Q248 115 248 162 L248 182 Q245 225 200 228 L158 228 Z" fill="#fff"/>
+  <path d="M158 140 L200 140 Q218 140 218 162 L218 180 Q218 198 200 198 L158 198 Z" fill="#000"/>
+</svg>

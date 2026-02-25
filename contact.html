@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Contact Palibooo — Get a quote, discuss your project, or just say hello. We're always happy to connect." />
+    <title>Contact | Palibooo</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23fff'/><text y='.9em' font-size='70' x='12'>P</text></svg>" />
+    <style>
+        /* ── Contact layout ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Form overrides ── */
+        .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: border var(--transition);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+
+        .form-select:focus {
+            border-color: #fff;
+            outline: none;
+        }
+
+        .form-select option {
+            background: #111;
+        }
+
+        /* ── Contact info cards ── */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: border-color var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 18px;
+            height: 18px;
+            color: #fff;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .info-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ── FAQ Accordion ── */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 20px 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: color var(--transition);
+        }
+
+        .faq-q:hover {
+            color: #ccc;
+        }
+
+        .faq-q .faq-arrow {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            color: var(--text-muted);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+            color: #fff;
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.25s;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+
+        /* ── Success banner ── */
+        .success-banner {
+            display: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.92rem;
+            color: #fff;
+        }
+
+        .success-banner.show {
+            display: block;
+        }
+
+        /* ── Map card placeholder ── */
+        .map-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-dot-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .map-pin-label {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 32px;
+        }
+
+        .map-pin-label .pin {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-pin-label .pin svg {
+            width: 18px;
+            height: 18px;
+            color: #fff;
+        }
+
+        .map-pin-label p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-glow"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+                </svg></div>
+            Palibooo<span>™</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#quote" class="btn btn-outline btn-sm">Get a Quote</a>
+            <a href="#quote" class="btn btn-primary btn-sm">Start a Project</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <div class="mobile-menu">
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="software.html">Software Solutions</a></li>
+            <li><a href="hardware.html">Hardware Solutions</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <a href="#quote" class="btn btn-outline">Get a Quote</a>
+            <a href="#quote" class="btn btn-primary">Start a Project</a>
+        </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container" style="text-align:center;">
+            <div class="section-label reveal" style="display:inline-flex;">Let's Connect</div>
+            <h1 class="reveal" style="margin-top:16px;">Start Something<br><span class="text-gradient">Amazing
+                    Today.</span></h1>
+            <p class="reveal" style="margin-top:20px;max-width:520px;margin-left:auto;margin-right:auto;">
+                Whether you have a full brief or just a seed of an idea — let's talk. We'll help scope it, plan it, and
+                build it.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTACT SECTION -->
+    <section class="section" id="quote">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- ── FORM ── -->
+                <!-- ── CONTACT OPTIONS ── -->
+                <div class="reveal">
+                    <div class="section-label">Get in Touch</div>
+                    <h2 style="margin:16px 0 8px;">Direct Communication</h2>
+                    <p style="margin-bottom:36px;">Skip the forms. Reach out to us directly through your preferred
+                        platform for the fastest response.</p>
+
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <!-- Instagram Card -->
+                        <a href="https://www.instagram.com/palibooo.offl?igsh=NjU5czlxOTk2djIw" target="_blank"
+                            rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                            <div class="info-card"
+                                style="background:rgba(225,48,108,0.1);border:1px solid rgba(225,48,108,0.2);padding:24px;transition:transform 0.3s ease;">
+                                <div class="info-icon" style="background:#E1306C;color:#fff;"><svg viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                                    </svg></div>
+                                <div>
+                                    <div class="info-label" style="color:#E1306C;font-weight:700;">Instagram</div>
+                                    <div class="info-value">@palibooo.offl</div>
+                                    <div class="info-sub">Follow us & DM for enquiries</div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <a href="mailto:palibooo.offl@gmail.com" style="text-decoration:none;color:inherit;">
+                            <div class="info-card"
+                                style="background:rgba(0,123,255,0.1);border:1px solid rgba(0,123,255,0.2);padding:24px;transition:transform 0.3s ease;">
+                                <div class="info-icon" style="background:var(--primary);color:#fff;"><svg
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg></div>
+                                <div>
+                                    <div class="info-label" style="color:var(--primary);font-weight:700;">Email</div>
+                                    <div class="info-value">palibooo.offl@gmail.com</div>
+                                    <div class="info-sub">Official enquiries & project briefs</div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- LinkedIn Card -->
+                        <a href="https://www.linkedin.com/in/palibooo-company-53918b3b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                            <div class="info-card"
+                                style="background:rgba(0,119,181,0.1);border:1px solid rgba(0,119,181,0.2);padding:24px;transition:transform 0.3s ease;">
+                                <div class="info-icon" style="background:#0077B5;color:#fff;"><svg viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                        <rect x="2" y="9" width="4" height="12" />
+                                        <circle cx="4" cy="4" r="2" />
+                                    </svg></div>
+                                <div>
+                                    <div class="info-label" style="color:#0077B5;font-weight:700;">LinkedIn</div>
+                                    <div class="info-value">Palibooo Company</div>
+                                    <div class="info-sub">Network & professional updates</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ── SIDEBAR ── -->
+                <div style="display:flex;flex-direction:column;gap:20px;" class="reveal">
+
+                    <!-- Location -->
+                    <div class="map-card">
+                        <div class="map-dot-grid"></div>
+                        <div class="map-pin-label">
+                            <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg></div>
+                            <h4 style="font-size:1rem;margin-bottom:4px;">Palibooo HQ</h4>
+                            <p>India — working with clients worldwide</p>
+                        </div>
+                    </div>
+
+                    <!-- Info cards -->
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg></div>
+                            <div>
+                                <div class="info-label">Email</div>
+                                <div class="info-value">palibooo.offl@gmail.com</div>
+                                <div class="info-sub">For general enquiries</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.88 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg></div>
+                            <div>
+                                <div class="info-label">WhatsApp / Phone</div>
+                                <div class="info-value">+91 90422 38425</div>
+                                <div class="info-sub">Mon – Sat, 9 AM – 8 PM IST</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg></div>
+                            <div>
+                                <div class="info-label">Response Time</div>
+                                <div class="info-value">Within 24 Hours</div>
+                                <div class="info-sub">We reply to every message</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg></div>
+                            <div>
+                                <div class="info-label">LinkedIn</div>
+                                <div class="info-value">Palibooo</div>
+                                <div class="info-sub">Connect & follow our work</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What to expect -->
+                    <div class="info-card" style="flex-direction:column;gap:16px;">
+                        <h4 style="font-size:0.9rem;margin:0;color:var(--text-primary);">What Happens Next?</h4>
+                        <div style="display:flex;flex-direction:column;gap:12px;">
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <span
+                                    style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.07);padding:3px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;">01</span>
+                                <p style="font-size:0.85rem;margin:0;">We review your brief and reach out within 24
+                                    hours.</p>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <span
+                                    style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.07);padding:3px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;">02</span>
+                                <p style="font-size:0.85rem;margin:0;">Free discovery call to align on goals, scope, and
+                                    timeline.</p>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <span
+                                    style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.07);padding:3px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;">03</span>
+                                <p style="font-size:0.85rem;margin:0;">Detailed proposal with timeline, milestones, and
+                                    cost breakdown.</p>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <span
+                                    style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);background:rgba(255,255,255,0.07);padding:3px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;">04</span>
+                                <p style="font-size:0.85rem;margin:0;">Project kickoff — we build, iterate, and deliver.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border);" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">FAQ</div>
+                <h2>Common Questions</h2>
+                <p>Quick answers to things people usually ask before reaching out.</p>
+            </div>
+
+            <div style="max-width:760px;margin:0 auto;" class="faq-list reveal">
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        Do you work with clients outside India?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">Yes! We work with clients globally. Most communication happens over video calls,
+                        email, and project management tools. Hardware projects may have shipping considerations, which
+                        we'll discuss upfront.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        How long does a typical project take?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">It depends on scope. A simple website takes 1–3 weeks. A full-stack app with AI
+                        integration is typically 4–12 weeks. Hardware projects like PCB design or drone builds range
+                        from 3–10 weeks depending on complexity and revision cycles.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        What's your payment structure?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">We typically follow a 40/60 structure — 40% upfront to begin work, 60% upon
+                        delivery. For larger, phased projects we can split payments across agreed milestones. We accept
+                        bank transfers, UPI, and international wires.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        Do you provide post-delivery support?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">Yes. All deliverables include a 30-day free support window for bug fixes and
+                        minor changes. Extended maintenance contracts are available for software projects requiring
+                        ongoing updates.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        Can you handle both software and hardware for one project?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">Absolutely — that's one of our key strengths. We've built complete systems that
+                        span custom PCBs, embedded firmware, cloud APIs, and mobile dashboards all under one roof. No
+                        handoff friction between hardware and software.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-q">
+                        Will I own the source code and hardware designs?
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="faq-a">Yes. Upon final payment, full intellectual property rights — including all source
+                        code, schematics, Gerber files, and documentation — transfer to you. We do not retain any rights
+                        to re-sell or reuse your project's core IP.</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <!-- Profile logo image -->
+                    <div style="margin-bottom:20px;">
+                        <img src="images/palibooo-logo.png" alt="Palibooo Logo"
+                            style="width:72px;height:72px;border-radius:50%;border:2px solid #333;display:block;object-fit:cover;background:#000;" />
+                    </div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                        <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+                            </svg></div>
+                        Palibooo
+                    </a>
+                    <p>Pioneering software and hardware solutions for a smarter, more connected world.</p>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/in/palibooo-company-53918b3b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg></a>
+                        <a href="https://www.instagram.com/palibooo.offl?igsh=NjU5czlxOTk2djIw" target="_blank"
+                            rel="noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Software</h4>
+                    <ul>
+                        <li><a href="software.html#webdev">Web Development</a></li>
+                        <li><a href="software.html#appdev">App Development</a></li>
+                        <li><a href="software.html#aiml">AI & ML</a></li>
+                        <li><a href="software.html#cloud">Cloud Computing</a></li>
+                        <li><a href="software.html#automation">AI Automation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hardware</h4>
+                    <ul>
+                        <li><a href="hardware.html#pcb">PCB Design</a></li>
+                        <li><a href="hardware.html#iot">IoT & Embedded</a></li>
+                        <li><a href="hardware.html#drone">Drone Systems</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Palibooo. All rights reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15" />
+        </svg></a>
+    <!-- Email Delivery Integration (formsubmit.co) -->
+    <script src="js/main.js"></script>
+    <script>
+        // ── FAQ accordion ──
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // ── Form submission logic removed ──
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="About Palibooo — Our mission, story, values, and the team behind our software and hardware innovations." />
+    <title>About Us | Palibooo</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23fff'/><text y='.9em' font-size='70' x='12'>P</text></svg>" />
+    <style>
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--border-light), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item .year {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item h4 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.88rem;
+        }
+
+        /* Values cards */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            transition: all var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+        }
+
+        .value-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Mission strip */
+        .mission-strip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            gap: 48px;
+            align-items: center;
+            margin: 0 0 64px;
+        }
+
+        .mission-divider {
+            background: var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .mission-strip {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .mission-divider {
+                height: 1px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-glow"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+                </svg></div>
+            Palibooo<span>™</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="contact.html" class="btn btn-outline btn-sm">Get in Touch</a>
+            <a href="contact.html#quote" class="btn btn-primary btn-sm">Start a Project</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <div class="mobile-menu">
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="software.html">Software Solutions</a></li>
+            <li><a href="hardware.html">Hardware Solutions</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+            <a href="contact.html#quote" class="btn btn-primary">Start a Project</a>
+        </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-grid"></div>
+        <div class="container">
+            <div class="section-label reveal">Our Story</div>
+            <h1 class="reveal" style="margin-top:16px;">We Build Things<br><span class="text-gradient">That
+                    Matter.</span></h1>
+            <p class="reveal" style="margin-top:20px;max-width:600px;">
+                Palibooo is a technology company at the intersection of software intelligence and hardware engineering.
+                We don't just write code or solder circuits — we solve real-world problems with both.
+            </p>
+        </div>
+    </section>
+
+    <!-- MISSION / VISION -->
+    <section class="section">
+        <div class="container">
+            <div class="mission-strip reveal">
+                <div>
+                    <div class="section-label" style="margin-bottom:20px;">Mission</div>
+                    <h2 style="font-size:1.6rem;margin-bottom:16px;">Democratize access to world-class technology
+                        solutions.</h2>
+                    <p>We believe that powerful software and intelligent hardware shouldn't be reserved for big
+                        corporations. Palibooo makes enterprise-grade technology accessible to startups, researchers,
+                        and innovators everywhere.</p>
+                </div>
+                <div class="mission-divider"></div>
+                <div>
+                    <div class="section-label" style="margin-bottom:20px;">Vision</div>
+                    <h2 style="font-size:1.6rem;margin-bottom:16px;">A world where technology and humanity advance
+                        together.</h2>
+                    <p>From assistive spectacles for the blind to AI that reunites families — we envision a future where
+                        every breakthrough serves people first. Technology is our tool; human progress is our goal.</p>
+                </div>
+            </div>
+
+            <!-- VALUES -->
+            <div class="section-header reveal">
+                <div class="section-label">What Drives Us</div>
+                <h2>Our Core Values</h2>
+                <p>These aren't just words on a wall — they're the principles behind every line of code and every
+                    circuit we design.</p>
+            </div>
+
+            <div class="values-grid stagger-children">
+                <div class="value-card">
+                    <span class="value-num">01</span>
+                    <h4>Innovation First</h4>
+                    <p>We challenge conventions. Every problem deserves a fresh perspective and a solution that pushes
+                        boundaries.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-num">02</span>
+                    <h4>Impact Over Everything</h4>
+                    <p>We build for outcomes that matter. If our work doesn't change something for the better, we ask
+                        "why?"</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-num">03</span>
+                    <h4>Precision & Quality</h4>
+                    <p>Whether it's a PCB trace width or a model accuracy score — we obsess over the details that define
+                        excellence.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-num">04</span>
+                    <h4>Full-Spectrum Thinking</h4>
+                    <p>Hardware and software aren't silos. The best solutions combine both — and that's exactly how we
+                        approach every project.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-num">05</span>
+                    <h4>Ownership Mindset</h4>
+                    <p>Every team member owns their work end-to-end — from ideation through deployment, with pride and
+                        accountability.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-num">06</span>
+                    <h4>Continuous Learning</h4>
+                    <p>Technology evolves fast. We stay ahead by constantly experimenting, learning, and sharing
+                        knowledge openly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE DO / CAPABILITIES -->
+    <section class="section"
+        style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div class="container">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="reveal">
+                <div>
+                    <div class="section-label">Capabilities</div>
+                    <h2 style="margin:20px 0 16px;">Two Domains.<br>One Team.</h2>
+                    <p style="margin-bottom:32px;">Most companies choose a lane — software or hardware. We operate in
+                        both simultaneously, giving us a unique ability to build systems that are complete, cohesive,
+                        and genuinely intelligent.</p>
+
+                    <div>
+                        <h4
+                            style="margin-bottom:16px;color:var(--text-secondary);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-family:var(--font-mono);">
+                            Software Capabilities</h4>
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px;">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">Web & App Development</span><span
+                                    class="badge">Expert</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">AI & Machine Learning</span><span
+                                    class="badge">Expert</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">Cloud Architecture</span><span
+                                    class="badge">Advanced</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">AI Automation & Agents</span><span
+                                    class="badge">Advanced</span>
+                            </div>
+                        </div>
+
+                        <h4
+                            style="margin-bottom:16px;color:var(--text-secondary);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-family:var(--font-mono);">
+                            Hardware Capabilities</h4>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">PCB Design</span><span class="badge">Expert</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">IoT & Embedded Systems</span><span
+                                    class="badge">Expert</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">Drone & RC Systems</span><span
+                                    class="badge">Advanced</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                                <span style="font-size:0.9rem;">Robotics & Automation</span><span
+                                    class="badge">Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIMELINE -->
+                <div>
+                    <div class="section-label">Our Journey</div>
+                    <h2 style="margin:20px 0 36px;">How We Got Here</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="year">2022 — The Beginning</div>
+                            <h4>Palibooo Founded</h4>
+                            <p>Started as a student-led innovation group with a shared passion for building technology
+                                that addresses real-world problems.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2022 — First Build</div>
+                            <h4>Super-Fast Line Follower Robot</h4>
+                            <p>Built our first competition robot with custom PCB and PID controller — won 1st place at
+                                inter-college robotics meet. Our hardware journey began.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2023 — Expanding Horizons</div>
+                            <h4>Worky & WalletWhiz Launched</h4>
+                            <p>Developed two full-stack applications targeting social impact — gig workers and personal
+                                finance — building our software product portfolio.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2023 — AI Pivot</div>
+                            <h4>ReUnify AI & Ellara AI</h4>
+                            <p>Ventured into deep learning — built computer vision for disaster response and an
+                                LLM-powered engineering tutor.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2024 — Hardware Scale-Up</div>
+                            <h4>Drones, IoT & Assistive Tech</h4>
+                            <p>Completed disaster response drone, smart energy meter, blind assistance spectacles, and
+                                home automation systems.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2025 — Today</div>
+                            <h4>Palibooo as a Company</h4>
+                            <p>Formally incorporated as a technology company offering professional software and hardware
+                                services to clients across domains.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Technology Stack</div>
+                <h2>Tools We Master</h2>
+                <p>The technologies and platforms we use to deliver every project.</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;"
+                class="stagger-children">
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        Frontend</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">React</span><span class="badge">Next.js</span><span class="badge">Vue</span>
+                        <span class="badge">Flutter</span><span class="badge">TypeScript</span>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        Backend</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">Node.js</span><span class="badge">FastAPI</span><span
+                            class="badge">Django</span>
+                        <span class="badge">Firebase</span><span class="badge">MongoDB</span>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        AI / ML</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">PyTorch</span><span class="badge">TensorFlow</span><span
+                            class="badge">OpenCV</span>
+                        <span class="badge">LangChain</span><span class="badge">YOLO</span>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        Cloud & DevOps</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">AWS</span><span class="badge">GCP</span><span class="badge">Docker</span>
+                        <span class="badge">Kubernetes</span><span class="badge">GitHub Actions</span>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        Hardware / EDA</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">KiCad</span><span class="badge">Altium</span><span
+                            class="badge">Arduino</span>
+                        <span class="badge">ESP32</span><span class="badge">RPi</span>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;text-align:center;">
+                    <div
+                        style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">
+                        Drone / Robotics</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                        <span class="badge">ArduPilot</span><span class="badge">BetaFlight</span><span
+                            class="badge">INAV</span>
+                        <span class="badge">MAVLink</span><span class="badge">ROS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA + CAREERS -->
+    <section class="section" style="background:var(--bg-secondary);border-top:1px solid var(--border);" id="careers">
+        <div class="container" style="text-align:center;">
+            <div class="section-label reveal" style="display:inline-flex;">Join the Team</div>
+            <h2 class="reveal" style="margin-top:20px;margin-bottom:16px;">We're Always Looking for Builders.</h2>
+            <p class="reveal" style="max-width:520px;margin:0 auto 36px;">Whether you build circuits or neural networks
+                — if you love creating things that matter, we want to hear from you.</p>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="reveal">
+                <a href="contact.html" class="btn btn-primary btn-lg">Get in Touch</a>
+                <a href="projects.html" class="btn btn-outline btn-lg">See Our Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <!-- Profile logo image -->
+                    <div style="margin-bottom:20px;">
+                        <img src="images/palibooo-logo.png" alt="Palibooo Logo"
+                            style="width:72px;height:72px;border-radius:50%;border:2px solid #333;display:block;object-fit:cover;background:#000;" />
+                    </div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                        <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+                            </svg></div>
+                        Palibooo
+                    </a>
+                    <p>Pioneering software and hardware solutions for a smarter, more connected world.</p>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/in/palibooo-company-53918b3b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg></a>
+                        <a href="https://www.instagram.com/palibooo.offl?igsh=NjU5czlxOTk2djIw" target="_blank"
+                            rel="noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Software</h4>
+                    <ul>
+                        <li><a href="software.html#webdev">Web Development</a></li>
+                        <li><a href="software.html#appdev">App Development</a></li>
+                        <li><a href="software.html#aiml">AI & ML</a></li>
+                        <li><a href="software.html#cloud">Cloud Computing</a></li>
+                        <li><a href="software.html#automation">AI Automation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hardware</h4>
+                    <ul>
+                        <li><a href="hardware.html#pcb">PCB Design</a></li>
+                        <li><a href="hardware.html#iot">IoT & Embedded</a></li>
+                        <li><a href="hardware.html#drone">Drone Systems</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#quote">Get a Quote</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Palibooo. All rights reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15" />
+        </svg></a>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

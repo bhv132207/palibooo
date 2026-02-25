@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Palibooo — Pioneering software and hardware solutions including AI/ML, web development, PCB design, IoT systems, and drone systems." />
+  <title>Palibooo | AI-Powered Software & Hardware Solutions</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23fff'/><text y='.9em' font-size='70' x='12'>P</text></svg>" />
+</head>
+
+<body>
+
+  <div class="cursor-glow"></div>
+
+  <!-- ═══ NAVBAR ═════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+        </svg>
+      </div>
+      Palibooo<span>™</span>
+    </a>
+
+    <ul class="nav-menu">
+      <li>
+        <a href="index.html" class="active">Home</a>
+      </li>
+      <li>
+        <a href="software.html">Software
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="software.html#webdev">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+              </svg></div>
+            <div class="dd-text"><strong>Web Development</strong><small>Modern, responsive web apps</small></div>
+          </a>
+          <a href="software.html#appdev">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+              </svg></div>
+            <div class="dd-text"><strong>App Development</strong><small>iOS, Android, Cross-platform</small></div>
+          </a>
+          <a href="software.html#aiml">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+              </svg></div>
+            <div class="dd-text"><strong>AI & ML</strong><small>Intelligent systems & models</small></div>
+          </a>
+          <div class="dd-divider"></div>
+          <a href="software.html#cloud">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg></div>
+            <div class="dd-text"><strong>Cloud Computing</strong><small>Scalable cloud infrastructure</small></div>
+          </a>
+          <a href="software.html#automation">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg></div>
+            <div class="dd-text"><strong>AI Automation</strong><small>Workflow automation & agents</small></div>
+          </a>
+        </div>
+      </li>
+      <li>
+        <a href="hardware.html">Hardware
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="hardware.html#pcb">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="2" />
+                <rect x="8" y="8" width="8" height="8" />
+              </svg></div>
+            <div class="dd-text"><strong>PCB Design</strong><small>Custom circuit board design</small></div>
+          </a>
+          <a href="hardware.html#iot">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <circle cx="12" cy="17" r="1" />
+              </svg></div>
+            <div class="dd-text"><strong>IoT & Embedded</strong><small>Smart connected devices</small></div>
+          </a>
+          <a href="hardware.html#drone">
+            <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M3 12h4m10 0h4M12 3v4m0 10v4" />
+              </svg></div>
+            <div class="dd-text"><strong>Drone Systems</strong><small>Design, build & deploy UAVs</small></div>
+          </a>
+        </div>
+      </li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-outline btn-sm">Get in Touch</a>
+      <a href="contact.html#quote" class="btn btn-primary btn-sm">Start a Project</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="software.html">Software Solutions</a></li>
+      <li><a href="hardware.html">Hardware Solutions</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+      <a href="contact.html#quote" class="btn btn-primary">Start a Project</a>
+    </div>
+  </div>
+
+  <!-- ═══ HERO ═════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></canvas>
+
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="8" />
+            </svg></div>
+          Innovate · Build · Transform
+        </div>
+
+        <h1>
+          Build the Future with<br>
+          <span class="text-gradient"><span
+              data-typed='["Software Solutions","Hardware Systems","AI & ML Models","Drone Systems","IoT Devices"]'>Software
+              Solutions</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          Palibooo delivers end-to-end software and hardware solutions — from AI-powered applications and cloud
+          platforms to PCB design, IoT systems, and autonomous drones.
+        </p>
+
+        <div class="hero-actions">
+          <a href="projects.html" class="btn btn-primary btn-lg">
+            Explore Our Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Start a Project</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3><span data-count="12" data-suffix="+">0+</span></h3>
+            <p>Projects Delivered</p>
+          </div>
+          <div class="hero-stat">
+            <h3><span data-count="2" data-suffix=" Domains">0</span></h3>
+            <p>Tech Domains</p>
+          </div>
+          <div class="hero-stat">
+            <h3><span data-count="10" data-suffix="+">0+</span></h3>
+            <p>Technologies Used</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TICKER ════════════════════════════════════════════════ -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span class="ticker-item">Web Development</span>
+      <span class="ticker-item">App Development</span>
+      <span class="ticker-item">Artificial Intelligence</span>
+      <span class="ticker-item">Machine Learning</span>
+      <span class="ticker-item">Cloud Computing</span>
+      <span class="ticker-item">AI Automation</span>
+      <span class="ticker-item">PCB Design</span>
+      <span class="ticker-item">IoT Systems</span>
+      <span class="ticker-item">Embedded Systems</span>
+      <span class="ticker-item">Drone Systems</span>
+      <span class="ticker-item">Home Automation</span>
+      <span class="ticker-item">Computer Vision</span>
+    </div>
+  </div>
+
+  <!-- ═══ SOFTWARE SOLUTIONS ═══════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Software Solutions</div>
+        <h2>Intelligent Software for the Modern World</h2>
+        <p>From full-stack web apps to cutting-edge AI systems — we craft software that scales, performs, and transforms
+          your business.</p>
+      </div>
+
+      <div class="services-grid stagger-children">
+        <a href="software.html#webdev" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <polyline points="8 21 12 17 16 21" />
+            </svg>
+          </div>
+          <h3>Web Development</h3>
+          <p>High-performance websites and web applications built with modern frameworks — React, Next.js, Vue.js —
+            optimized for speed and SEO.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="software.html#appdev" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <line x1="12" y1="18" x2="12" y2="18.01" />
+            </svg>
+          </div>
+          <h3>App Development</h3>
+          <p>Native and cross-platform mobile applications for iOS and Android using React Native and Flutter — elegant,
+            fast, and user-focused.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="software.html#aiml" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M18.66 5.34l2.12-2.12" />
+            </svg>
+          </div>
+          <h3>AI & Machine Learning</h3>
+          <p>Custom AI models, computer vision, NLP, and deep learning solutions — transforming data into intelligent,
+            actionable insights.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="software.html#cloud" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+            </svg>
+          </div>
+          <h3>Cloud Computing</h3>
+          <p>Architect, deploy, and manage scalable cloud infrastructure on AWS, GCP, and Azure — ensuring reliability,
+            security, and performance.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="software.html#automation" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </div>
+          <h3>AI & Automation Workflows</h3>
+          <p>Design intelligent automation pipelines using AI agents, RPA, and no-code tools — eliminate repetitive
+            tasks and accelerate operations.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ HARDWARE SOLUTIONS ════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Hardware Solutions</div>
+        <h2>Engineering Physical Intelligence</h2>
+        <p>From silicon to the sky — we design, prototype, and manufacture intelligent hardware systems that power the
+          real world.</p>
+      </div>
+
+      <div class="services-grid stagger-children">
+        <a href="hardware.html#pcb" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="2" />
+              <rect x="8" y="8" width="8" height="8" />
+              <path d="M2 8h2m0 8H2M22 8h-2m0 8h2M8 2v2m8 0V2M8 22v-2m8 0v2" />
+            </svg>
+          </div>
+          <h3>PCB Design</h3>
+          <p>Custom printed circuit board design, simulation, and manufacturing — from prototype to production-ready
+            boards for any application.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="hardware.html#iot" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <circle cx="12" cy="17" r="1" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            </svg>
+          </div>
+          <h3>IoT & Embedded Systems</h3>
+          <p>Design smart, connected devices using ESP32, STM32, Arduino, and Raspberry Pi — with real-time data, remote
+            control, and edge AI.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+
+        <a href="hardware.html#drone" class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M3 12h3M18 12h3M12 3v3m0 12v3" />
+              <circle cx="5" cy="5" r="2" />
+              <circle cx="19" cy="5" r="2" />
+              <circle cx="5" cy="19" r="2" />
+              <circle cx="19" cy="19" r="2" />
+            </svg>
+          </div>
+          <h3>Drone Systems</h3>
+          <p>Build, program, and deploy custom UAV systems for surveillance, agriculture, disaster response, and
+            autonomous operations.</p>
+          <div class="arrow-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ══════════════════════════════════════════════════ -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <h2><span data-count="12" data-suffix="+">0+</span></h2>
+          <p>Projects Completed</p>
+        </div>
+        <div class="stat-item reveal">
+          <h2><span data-count="5">0</span></h2>
+          <p>Software Domains</p>
+        </div>
+        <div class="stat-item reveal">
+          <h2><span data-count="3">0</span></h2>
+          <p>Hardware Domains</p>
+        </div>
+        <div class="stat-item reveal">
+          <h2><span data-count="8" data-suffix="+">0+</span></h2>
+          <p>AI Models Built</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROJECTS PREVIEW ═══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal" style="display:flex;flex-direction:column;align-items:center;">
+        <div class="section-label">Featured Work</div>
+        <h2>Projects That Define Us</h2>
+        <p>A selection of our most impactful work across software AI and hardware domains.</p>
+      </div>
+
+      <div class="projects-grid stagger-children">
+        <!-- ReUnify AI -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                <circle cx="17" cy="6" r="2" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">AI · Computer Vision</div>
+            <h3>ReUnify AI</h3>
+            <p>AI-powered facial reconstruction and matching system for identifying collapsed/distorted faces — aiding
+              disaster relief and missing persons cases.</p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span><span class="project-tag">OpenCV</span><span
+                class="project-tag">Deep Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ellara AI -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">AI · Education</div>
+            <h3>Ellara AI</h3>
+            <p>Intelligent mechanical engineering tutor powered by LLMs — providing personalized explanations,
+              problem-solving guidance, and concept testing.</p>
+            <div class="project-tags">
+              <span class="project-tag">LLM</span><span class="project-tag">RAG</span><span
+                class="project-tag">React</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worky -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Web · Social Impact</div>
+            <h3>Worky</h3>
+            <p>Gig economy platform connecting unemployed workers with short-term job opportunities — featuring smart
+              matching, real-time listings, and skill profiles.</p>
+            <div class="project-tags">
+              <span class="project-tag">React</span><span class="project-tag">Node.js</span><span
+                class="project-tag">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WalletWhiz -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Fintech · Mobile</div>
+            <h3>WalletWhiz</h3>
+            <p>AI-powered personal finance tracker — expense categorization, budget planning, spending insights, and
+              savings recommendations powered by ML.</p>
+            <div class="project-tags">
+              <span class="project-tag">Flutter</span><span class="project-tag">Firebase</span><span
+                class="project-tag">AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NextGen AI -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">AI · Developer Tools</div>
+            <h3>NextGen AI</h3>
+            <p>AI-powered frontend code generation tool — describe your UI in natural language and get production-ready
+              React/HTML/CSS code instantly.</p>
+            <div class="project-tags">
+              <span class="project-tag">GPT-4</span><span class="project-tag">React</span><span
+                class="project-tag">AST</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disaster Drone -->
+        <div class="project-card">
+          <div class="project-thumb">
+            <div class="thumb-pattern"></div>
+            <div class="thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M3 12h3M18 12h3M12 3v3m0 12v3" />
+                <circle cx="5" cy="5" r="2" />
+                <circle cx="19" cy="5" r="2" />
+                <circle cx="5" cy="19" r="2" />
+                <circle cx="19" cy="19" r="2" />
+              </svg></div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Hardware · Drone</div>
+            <h3>Disaster Response Drone</h3>
+            <p>Autonomous UAV system equipped with thermal imaging, GPS, and AI object detection for search-and-rescue
+              operations in disaster zones.</p>
+            <div class="project-tags">
+              <span class="project-tag">ArduPilot</span><span class="project-tag">Thermal Cam</span><span
+                class="project-tag">YOLO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:40px" class="reveal">
+        <a href="projects.html" class="btn btn-outline btn-lg">
+          View All Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY PALIBOOO ══════════════════════════════════════════ -->
+  <section class="section"
+    style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Why Palibooo</div>
+        <h2>Built Different. Delivered Better.</h2>
+        <p>We combine deep technical expertise with a passion for innovation — building solutions that work beautifully
+          in the real world.</p>
+      </div>
+
+      <div class="feature-list stagger-children">
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>Full-Stack Capability</h4>
+            <p>We cover both software and hardware — one team, one vision, end-to-end delivery.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>AI-First Approach</h4>
+            <p>Every solution is designed with intelligence in mind — from data pipelines to autonomous systems.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>Rapid Prototyping</h4>
+            <p>From idea to working prototype in days — we move fast without compromising quality.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>Production-Ready Output</h4>
+            <p>Everything we build is scalable, secure, and ready for real-world deployment.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>Social Impact Focus</h4>
+            <p>Projects like ReUnify AI and Worky show our commitment to technology for good.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <div>
+            <h4>Cross-Domain Expertise</h4>
+            <p>From ML models to motor controllers — our engineers speak both software and hardware.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA BANNER ════════════════════════════════════════════ -->
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-bg"></div>
+      <h2>Ready to Build Something Extraordinary?</h2>
+      <p>Tell us your vision and we'll engineer the solution — from concept to deployment.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+        <a href="contact.html#quote" class="btn btn-primary btn-lg">Start a Project</a>
+        <a href="contact.html" class="btn btn-outline btn-lg" style="border-color:#bbb;color:#000;">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <!-- Profile logo image -->
+          <div style="margin-bottom:20px;">
+            <img src="images/palibooo-logo.png" alt="Palibooo Logo"
+              style="width:72px;height:72px;border-radius:50%;border:2px solid #333;display:block;object-fit:cover;background:#000;" />
+          </div>
+          <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+              </svg>
+            </div>
+            Palibooo
+          </a>
+          <p>Pioneering software and hardware solutions for a smarter, more connected world.</p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/palibooo-company-53918b3b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg></a>
+            <a href="https://www.instagram.com/palibooo.offl?igsh=NjU5czlxOTk2djIw" target="_blank"
+              rel="noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Software</h4>
+          <ul>
+            <li><a href="software.html#webdev">Web Development</a></li>
+            <li><a href="software.html#appdev">App Development</a></li>
+            <li><a href="software.html#aiml">AI & Machine Learning</a></li>
+            <li><a href="software.html#cloud">Cloud Computing</a></li>
+            <li><a href="software.html#automation">AI Automation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hardware</h4>
+          <ul>
+            <li><a href="hardware.html#pcb">PCB Design</a></li>
+            <li><a href="hardware.html#iot">IoT & Embedded Systems</a></li>
+            <li><a href="hardware.html#drone">Drone Systems</a></li>
+            <li><a href="hardware.html">RC Systems</a></li>
+            <li><a href="hardware.html">Home Automation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#quote">Get a Quote</a></li>
+            <li><a href="about.html#careers">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Palibooo. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <a href="#" class="back-to-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
